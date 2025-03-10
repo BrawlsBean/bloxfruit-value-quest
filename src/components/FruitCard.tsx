@@ -3,6 +3,7 @@ import React from 'react';
 import { FruitData, fruitRarityColors } from '@/utils/fruitData';
 import { formatValue } from '@/utils/calculatorUtils';
 import { cn } from '@/lib/utils';
+import { Image } from 'lucide-react';
 
 interface FruitCardProps {
   fruit: FruitData;
@@ -21,8 +22,10 @@ const FruitCard: React.FC<FruitCardProps> = ({
   animate = true,
   count
 }) => {
+  // Check if we have an image URL in the fruit data
+  const hasImage = !!fruit.imageUrl;
   const placeholderImage = `https://placehold.co/200x200/3498db/FFFFFF?text=${fruit.name}`;
-  const imageUrl = fruit.imageUrl || placeholderImage;
+  const imageUrl = hasImage ? fruit.imageUrl : placeholderImage;
   
   return (
     <div 
@@ -44,7 +47,17 @@ const FruitCard: React.FC<FruitCardProps> = ({
               animate ? "animate-float" : ""
             )}
             loading="lazy"
+            onError={(e) => {
+              // If image fails to load, replace with placeholder
+              (e.target as HTMLImageElement).src = placeholderImage;
+            }}
           />
+          
+          {!hasImage && (
+            <div className="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+              <Image size={40} />
+            </div>
+          )}
         </div>
         
         <div className={cn(

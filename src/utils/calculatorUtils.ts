@@ -1,5 +1,5 @@
 
-import { FruitData, fruitRarityValues } from './fruitData';
+import { FruitData, fruitRarityValues, fruitsData } from './fruitData';
 
 // Calculate the awakening value bonus (usually 20% more)
 export const calculateAwakeningBonus = (fruit: FruitData): number => {

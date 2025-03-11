@@ -30,16 +30,18 @@ const FruitCard: React.FC<FruitCardProps> = ({
   return (
     <div 
       className={cn(
-        "bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm",
-        selected ? "ring-2 ring-blue-500" : "ring-1 ring-black/5 dark:ring-white/10",
+        "bg-gray-900 rounded-2xl overflow-hidden shadow-md",
+        selected 
+          ? "ring-2 ring-blue-500 transform scale-105 z-10 shadow-xl" 
+          : "ring-1 ring-white/10",
         onClick ? "cursor-pointer" : "",
         animate ? "transition-all duration-300" : "",
-        "hover:shadow-md hover:-translate-y-1"
+        "hover:shadow-blue-900/30 hover:-translate-y-1"
       )}
       onClick={onClick}
     >
       <div className="relative">
-        <div className="aspect-square overflow-hidden bg-gray-50 dark:bg-gray-900">
+        <div className="aspect-square overflow-hidden bg-gray-800">
           {hasImage && (
             <img 
               src={imageUrl} 
@@ -71,30 +73,30 @@ const FruitCard: React.FC<FruitCardProps> = ({
         </div>
         
         {fruit.awakened && (
-          <div className="absolute top-3 left-3 bg-yellow-100 text-yellow-800 rounded-full px-2 py-1 text-xs font-semibold">
+          <div className="absolute top-3 left-3 bg-yellow-900 text-yellow-300 rounded-full px-2 py-1 text-xs font-semibold">
             Awakened
           </div>
         )}
         
         {count !== undefined && count > 1 && (
-          <div className="absolute bottom-3 right-3 bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+          <div className="absolute bottom-3 right-3 bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-md">
             x{count}
           </div>
         )}
       </div>
       
-      <div className="p-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100">
+      <div className="p-4 bg-gray-900 text-white">
         <div className="flex justify-between items-center">
-          <h3 className="font-medium text-lg text-gray-900 dark:text-white">{fruit.name}</h3>
-          <div className="font-mono font-semibold text-blue-700 dark:text-blue-400">{formatValue(fruit.value)}</div>
+          <h3 className="font-medium text-lg text-white">{fruit.name}</h3>
+          <div className="font-mono font-semibold text-blue-400">{formatValue(fruit.value)}</div>
         </div>
         
         {showDetails && (
-          <div className="mt-3 text-sm text-gray-600 dark:text-gray-300 animate-fade-in">
+          <div className="mt-3 text-sm text-gray-300 animate-fade-in">
             <p>{fruit.description}</p>
             {fruit.awakened && (
-              <div className="mt-2 text-sm">
-                <span className="font-semibold">Awakened Value:</span> {formatValue(fruit.value * 1.2)}
+              <div className="mt-2 text-sm bg-gray-800 p-2 rounded-md border border-gray-700">
+                <span className="font-semibold text-yellow-300">Awakened Value:</span> {formatValue(fruit.value * 1.2)}
               </div>
             )}
           </div>

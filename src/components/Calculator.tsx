@@ -104,7 +104,7 @@ const Calculator: React.FC = () => {
       <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
         <div>
           <h1 className="text-3xl font-bold mb-2">Blox Fruits Value Calculator</h1>
-          <p className="text-gray-600">Calculate, compare, and find the best trades for your Blox Fruits.</p>
+          <p className="text-gray-400">Calculate, compare, and find the best trades for your Blox Fruits.</p>
         </div>
         
         <div className="flex space-x-4">
@@ -114,7 +114,7 @@ const Calculator: React.FC = () => {
               "px-4 py-2 rounded-full transition-all",
               calculationMode === 'normal' 
                 ? "bg-blue-600 text-white" 
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                : "bg-gray-800 text-gray-200 hover:bg-gray-700"
             )}
           >
             <span className="flex items-center space-x-2">
@@ -129,7 +129,7 @@ const Calculator: React.FC = () => {
               "px-4 py-2 rounded-full transition-all",
               calculationMode === 'combinations' 
                 ? "bg-blue-600 text-white" 
-                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                : "bg-gray-800 text-gray-200 hover:bg-gray-700"
             )}
           >
             <span className="flex items-center space-x-2">
@@ -143,9 +143,9 @@ const Calculator: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Column - Fruits Selection */}
         <div className="lg:col-span-5">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-gray-900 rounded-2xl shadow-sm border border-gray-800 overflow-hidden">
             <div className="p-6">
-              <h2 className="text-xl font-semibold mb-4">
+              <h2 className="text-xl font-semibold mb-4 text-white">
                 {calculationMode === 'normal' 
                   ? 'Select Fruits to Calculate Value' 
                   : 'Select Target Fruit'}
@@ -162,14 +162,14 @@ const Calculator: React.FC = () => {
                     placeholder="Search fruits..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                    className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-700 bg-gray-800 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                   />
                 </div>
                 
                 <div className="relative">
                   <button
                     onClick={toggleFilterDropdown}
-                    className="w-full sm:w-auto flex items-center justify-between space-x-2 px-4 py-2 rounded-full border border-gray-200 bg-white hover:bg-gray-50 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                    className="w-full sm:w-auto flex items-center justify-between space-x-2 px-4 py-2 rounded-full border border-gray-700 bg-gray-800 text-white hover:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                   >
                     <Filter size={16} />
                     <span>{filterType === 'all' ? 'All Types' : filterType}</span>
@@ -177,15 +177,15 @@ const Calculator: React.FC = () => {
                   </button>
                   
                   {isFilterDropdownOpen && (
-                    <div className="absolute z-10 mt-2 w-full bg-white rounded-xl shadow-lg border border-gray-100 py-1 animate-fade-in">
+                    <div className="absolute z-10 mt-2 w-full bg-gray-800 rounded-xl shadow-lg border border-gray-700 py-1 animate-fade-in">
                       <button 
                         onClick={() => {
                           setFilterType('all');
                           setIsFilterDropdownOpen(false);
                         }}
                         className={cn(
-                          "w-full text-left px-4 py-2 hover:bg-gray-50",
-                          filterType === 'all' ? "bg-blue-50 text-blue-600" : ""
+                          "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
+                          filterType === 'all' ? "bg-blue-900 text-blue-100" : ""
                         )}
                       >
                         All Types
@@ -198,8 +198,8 @@ const Calculator: React.FC = () => {
                             setIsFilterDropdownOpen(false);
                           }}
                           className={cn(
-                            "w-full text-left px-4 py-2 hover:bg-gray-50",
-                            filterType === type ? "bg-blue-50 text-blue-600" : ""
+                            "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
+                            filterType === type ? "bg-blue-900 text-blue-100" : ""
                           )}
                         >
                           {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -225,7 +225,7 @@ const Calculator: React.FC = () => {
                 ))}
                 
                 {filteredFruits.length === 0 && (
-                  <div className="col-span-3 py-6 text-center text-gray-500">
+                  <div className="col-span-3 py-6 text-center text-gray-400">
                     No fruits found matching your search.
                   </div>
                 )}
@@ -237,15 +237,15 @@ const Calculator: React.FC = () => {
         {/* Right Column - Calculator Results */}
         <div className="lg:col-span-7">
           {calculationMode === 'normal' ? (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-gray-900 rounded-2xl shadow-sm border border-gray-800 overflow-hidden">
               <div className="p-6">
                 <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-xl font-semibold">Selected Fruits</h2>
+                  <h2 className="text-xl font-semibold text-white">Selected Fruits</h2>
                   
                   {selectedFruits.length > 0 && (
                     <button
                       onClick={resetCalculator}
-                      className="flex items-center space-x-1 text-sm text-gray-600 hover:text-red-600 transition-colors"
+                      className="flex items-center space-x-1 text-sm text-gray-400 hover:text-red-400 transition-colors"
                     >
                       <RefreshCw size={16} />
                       <span>Reset</span>
@@ -257,19 +257,19 @@ const Calculator: React.FC = () => {
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                       {selectedFruits.map((item, index) => (
-                        <div key={index} className="relative bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
+                        <div key={index} className="relative bg-gray-800 rounded-xl border border-gray-700 p-4 shadow-sm">
                           <div className="flex justify-between items-start mb-2">
-                            <h3 className="font-medium">{item.fruit.name}</h3>
+                            <h3 className="font-medium text-white">{item.fruit.name}</h3>
                             <button
                               onClick={() => handleRemoveFruit(index)}
-                              className="text-gray-400 hover:text-red-500 transition-colors"
+                              className="text-gray-400 hover:text-red-400 transition-colors"
                             >
                               <MinusCircle size={18} />
                             </button>
                           </div>
                           
                           <div className="flex justify-between items-center">
-                            <p className="text-blue-600 font-mono font-medium">
+                            <p className="text-blue-400 font-mono font-medium">
                               {formatValue(item.awakened ? item.fruit.value * 1.2 : item.fruit.value)}
                             </p>
                             
@@ -278,8 +278,8 @@ const Calculator: React.FC = () => {
                               className={cn(
                                 "px-2 py-1 rounded-full text-xs font-medium transition-colors",
                                 item.awakened 
-                                  ? "bg-yellow-100 text-yellow-800" 
-                                  : "bg-gray-100 text-gray-700"
+                                  ? "bg-yellow-900 text-yellow-300" 
+                                  : "bg-gray-700 text-gray-300"
                               )}
                             >
                               {item.awakened ? "Awakened" : "Regular"}
@@ -289,36 +289,36 @@ const Calculator: React.FC = () => {
                       ))}
                     </div>
                     
-                    <div className="bg-blue-50 rounded-xl p-6">
+                    <div className="bg-blue-900/30 rounded-xl p-6 border border-blue-800">
                       <div className="flex justify-between items-center">
-                        <h3 className="text-lg font-semibold">Total Value:</h3>
-                        <p className="text-2xl font-bold text-blue-700 font-mono">
+                        <h3 className="text-lg font-semibold text-white">Total Value:</h3>
+                        <p className="text-2xl font-bold text-blue-300 font-mono">
                           {formatValue(totalValue)}
                         </p>
                       </div>
                       
-                      <p className="text-sm text-gray-600 mt-2">
+                      <p className="text-sm text-gray-400 mt-2">
                         This is the combined value of all your selected fruits.
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-gray-500">
+                  <div className="py-10 text-center text-gray-400">
                     <p>Select fruits from the list to calculate their total value.</p>
                   </div>
                 )}
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-gray-900 rounded-2xl shadow-sm border border-gray-800 overflow-hidden">
               <div className="p-6">
                 <div className="flex justify-between items-center mb-6">
-                  <h2 className="text-xl font-semibold">Fruit Combinations</h2>
+                  <h2 className="text-xl font-semibold text-white">Fruit Combinations</h2>
                   
                   {targetFruit && (
                     <button
                       onClick={resetCalculator}
-                      className="flex items-center space-x-1 text-sm text-gray-600 hover:text-red-600 transition-colors"
+                      className="flex items-center space-x-1 text-sm text-gray-400 hover:text-red-400 transition-colors"
                     >
                       <RefreshCw size={16} />
                       <span>Reset</span>
@@ -328,23 +328,23 @@ const Calculator: React.FC = () => {
                 
                 {targetFruit ? (
                   <div className="space-y-6">
-                    <div className="bg-blue-50 rounded-xl p-4 flex items-center justify-between">
+                    <div className="bg-blue-900/30 rounded-xl p-4 flex items-center justify-between border border-blue-800">
                       <div>
-                        <p className="text-sm text-gray-600">Target Fruit:</p>
-                        <h3 className="font-semibold text-lg">{targetFruit.name}</h3>
+                        <p className="text-sm text-gray-400">Target Fruit:</p>
+                        <h3 className="font-semibold text-lg text-white">{targetFruit.name}</h3>
                       </div>
-                      <p className="text-xl font-bold text-blue-700 font-mono">
+                      <p className="text-xl font-bold text-blue-300 font-mono">
                         {formatValue(targetFruit.value)}
                       </p>
                     </div>
                     
-                    <h3 className="font-semibold text-lg">Possible Combinations:</h3>
+                    <h3 className="font-semibold text-lg text-white">Possible Combinations:</h3>
                     
                     {combinationResults.length > 0 ? (
                       <div className="space-y-4">
                         {combinationResults.map((result, resultIndex) => (
-                          <div key={resultIndex} className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm">
-                            <h4 className="font-medium mb-3">Combination {resultIndex + 1}:</h4>
+                          <div key={resultIndex} className="bg-gray-800 rounded-xl border border-gray-700 p-4 shadow-sm">
+                            <h4 className="font-medium mb-3 text-white">Combination {resultIndex + 1}:</h4>
                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                               {result.fruits.map((fruit, fruitIndex) => (
                                 <FruitCard
@@ -355,8 +355,8 @@ const Calculator: React.FC = () => {
                               ))}
                             </div>
                             <div className="mt-4 text-right">
-                              <p className="text-sm text-gray-600">Total Value:</p>
-                              <p className="text-lg font-semibold text-blue-700 font-mono">
+                              <p className="text-sm text-gray-400">Total Value:</p>
+                              <p className="text-lg font-semibold text-blue-300 font-mono">
                                 {formatValue(result.fruits.reduce((sum, fruit, idx) => 
                                   sum + (fruit.value * result.count[idx]), 0))}
                               </p>
@@ -365,13 +365,13 @@ const Calculator: React.FC = () => {
                         ))}
                       </div>
                     ) : (
-                      <div className="py-6 text-center text-gray-500">
+                      <div className="py-6 text-center text-gray-400">
                         <p>No exact combinations found. Try a different target fruit.</p>
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-gray-500">
+                  <div className="py-10 text-center text-gray-400">
                     <p>Select a target fruit to find possible combinations.</p>
                   </div>
                 )}

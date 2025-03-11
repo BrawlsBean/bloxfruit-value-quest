@@ -61,7 +61,7 @@ const ComparisonView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Left column: Fruit Selection */}
         <div>
-          <h2 className="text-2xl font-semibold mb-6">Select Fruits to Compare</h2>
+          <h2 className="text-2xl font-semibold mb-6 text-white">Select Fruits to Compare</h2>
           
           <div className="flex flex-col space-y-4 mb-6">
             {/* Search and Filter */}
@@ -75,25 +75,25 @@ const ComparisonView: React.FC = () => {
                   placeholder="Search fruits..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-700 bg-gray-800 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                 />
               </div>
               
               <div className="relative">
                 <button
-                  className="w-full sm:w-auto flex items-center justify-between space-x-2 px-4 py-2 rounded-full border border-gray-200 bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                  className="w-full sm:w-auto flex items-center justify-between space-x-2 px-4 py-2 rounded-full border border-gray-700 bg-gray-800 text-white hover:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                 >
                   <Filter size={16} />
                   <span>{filterType === 'all' ? 'All Types' : filterType}</span>
                   <ChevronDown size={16} />
                 </button>
                 
-                <div className="absolute z-10 mt-2 w-full bg-white rounded-xl shadow-lg border border-gray-100 py-1 animate-fade-in">
+                <div className="absolute z-10 mt-2 w-full bg-gray-800 rounded-xl shadow-lg border border-gray-700 py-1 animate-fade-in">
                   <button 
                     onClick={() => setFilterType('all')}
                     className={cn(
-                      "w-full text-left px-4 py-2 hover:bg-gray-50",
-                      filterType === 'all' ? "bg-blue-50 text-blue-600" : ""
+                      "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
+                      filterType === 'all' ? "bg-blue-900 text-blue-100" : ""
                     )}
                   >
                     All Types
@@ -103,8 +103,8 @@ const ComparisonView: React.FC = () => {
                       key={type}
                       onClick={() => setFilterType(type)}
                       className={cn(
-                        "w-full text-left px-4 py-2 hover:bg-gray-50",
-                        filterType === type ? "bg-blue-50 text-blue-600" : ""
+                        "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
+                        filterType === type ? "bg-blue-900 text-blue-100" : ""
                       )}
                     >
                       {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -154,7 +154,7 @@ const ComparisonView: React.FC = () => {
               />
             ))}
             {filteredFruits.length === 0 && (
-              <div className="col-span-3 py-10 text-center text-gray-500">
+              <div className="col-span-3 py-10 text-center text-gray-400">
                 No fruits found matching your search criteria.
               </div>
             )}
@@ -164,13 +164,13 @@ const ComparisonView: React.FC = () => {
         {/* Right column: Comparison Results */}
         <div>
           {/* Comparison Section */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
+          <div className="bg-gray-900 rounded-2xl shadow-sm border border-gray-800 overflow-hidden mb-6">
             <div 
-              className="flex justify-between items-center p-4 bg-gray-50 cursor-pointer"
+              className="flex justify-between items-center p-4 bg-gray-800 cursor-pointer"
               onClick={() => setIsComparisonVisible(!isComparisonVisible)}
             >
-              <h2 className="text-xl font-semibold">Value Comparison</h2>
-              {isComparisonVisible ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              <h2 className="text-xl font-semibold text-white">Value Comparison</h2>
+              {isComparisonVisible ? <ChevronUp size={20} className="text-gray-400" /> : <ChevronDown size={20} className="text-gray-400" />}
             </div>
             
             {isComparisonVisible && (
@@ -179,9 +179,9 @@ const ComparisonView: React.FC = () => {
                   <div className="space-y-6">
                     <div className="grid grid-cols-3 gap-4 items-center text-center">
                       <div>
-                        <p className="text-sm text-gray-500 mb-1">First Fruit</p>
-                        <p className="font-semibold">{selectedFruit1.name}</p>
-                        <p className="text-blue-600 font-mono">{formatValue(calculateTotalValue(selectedFruit1))}</p>
+                        <p className="text-sm text-gray-400 mb-1">First Fruit</p>
+                        <p className="font-semibold text-white">{selectedFruit1.name}</p>
+                        <p className="text-blue-400 font-mono">{formatValue(calculateTotalValue(selectedFruit1))}</p>
                       </div>
                       
                       <div className="flex items-center justify-center">
@@ -189,19 +189,19 @@ const ComparisonView: React.FC = () => {
                       </div>
                       
                       <div>
-                        <p className="text-sm text-gray-500 mb-1">Second Fruit</p>
-                        <p className="font-semibold">{selectedFruit2.name}</p>
-                        <p className="text-blue-600 font-mono">{formatValue(calculateTotalValue(selectedFruit2))}</p>
+                        <p className="text-sm text-gray-400 mb-1">Second Fruit</p>
+                        <p className="font-semibold text-white">{selectedFruit2.name}</p>
+                        <p className="text-blue-400 font-mono">{formatValue(calculateTotalValue(selectedFruit2))}</p>
                       </div>
                     </div>
                     
-                    <div className="bg-blue-50 rounded-xl p-4">
-                      <h3 className="font-medium mb-3">Comparison Results:</h3>
+                    <div className="bg-blue-900/30 rounded-xl p-4 border border-blue-800">
+                      <h3 className="font-medium mb-3 text-white">Comparison Results:</h3>
                       
                       <div className="space-y-3">
                         <div>
-                          <p className="text-sm text-gray-600">Value Difference:</p>
-                          <p className="font-semibold">
+                          <p className="text-sm text-gray-400">Value Difference:</p>
+                          <p className="font-semibold text-white">
                             {formatValue(Math.abs(calculateTotalValue(selectedFruit1) - calculateTotalValue(selectedFruit2)))}
                             {calculateTotalValue(selectedFruit1) > calculateTotalValue(selectedFruit2) 
                               ? " in favor of " + selectedFruit1.name
@@ -210,22 +210,22 @@ const ComparisonView: React.FC = () => {
                         </div>
                         
                         <div>
-                          <p className="text-sm text-gray-600">Equivalence:</p>
-                          <p className="font-semibold">
+                          <p className="text-sm text-gray-400">Equivalence:</p>
+                          <p className="font-semibold text-white">
                             1 {selectedFruit1.name} = {calculateFruitEquivalent(selectedFruit1, selectedFruit2).toFixed(2)} {selectedFruit2.name}
                           </p>
-                          <p className="font-semibold">
+                          <p className="font-semibold text-white">
                             1 {selectedFruit2.name} = {calculateFruitEquivalent(selectedFruit2, selectedFruit1).toFixed(2)} {selectedFruit1.name}
                           </p>
                         </div>
                         
                         <div>
-                          <p className="text-sm text-gray-600">Fair Trade?</p>
+                          <p className="text-sm text-gray-400">Fair Trade?</p>
                           <p className={cn(
                             "font-semibold",
                             Math.abs(calculateTotalValue(selectedFruit1) - calculateTotalValue(selectedFruit2)) / calculateTotalValue(selectedFruit2) < 0.1
-                              ? "text-green-600"
-                              : "text-red-600"
+                              ? "text-green-400"
+                              : "text-red-400"
                           )}>
                             {Math.abs(calculateTotalValue(selectedFruit1) - calculateTotalValue(selectedFruit2)) / calculateTotalValue(selectedFruit2) < 0.1
                               ? "Yes, this is a fair trade (within 10% value)"
@@ -236,7 +236,7 @@ const ComparisonView: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-gray-500">
+                  <div className="py-10 text-center text-gray-400">
                     <p>Select two fruits to compare their values.</p>
                   </div>
                 )}
@@ -245,20 +245,20 @@ const ComparisonView: React.FC = () => {
           </div>
           
           {/* Trade Suggestions Section */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-gray-900 rounded-2xl shadow-sm border border-gray-800 overflow-hidden">
             <div 
-              className="flex justify-between items-center p-4 bg-gray-50 cursor-pointer"
+              className="flex justify-between items-center p-4 bg-gray-800 cursor-pointer"
               onClick={() => setIsTradeVisible(!isTradeVisible)}
             >
-              <h2 className="text-xl font-semibold">Trade Suggestions</h2>
-              {isTradeVisible ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              <h2 className="text-xl font-semibold text-white">Trade Suggestions</h2>
+              {isTradeVisible ? <ChevronUp size={20} className="text-gray-400" /> : <ChevronDown size={20} className="text-gray-400" />}
             </div>
             
             {isTradeVisible && (
               <div className="p-6 animate-fade-in">
                 {selectedFruit1 ? (
                   <div>
-                    <p className="mb-4">
+                    <p className="mb-4 text-white">
                       Here are fruits you might want to trade your <strong>{selectedFruit1.name}</strong> for:
                     </p>
                     
@@ -272,14 +272,14 @@ const ComparisonView: React.FC = () => {
                           />
                         ))
                       ) : (
-                        <p className="col-span-2 text-center text-gray-500 py-4">
+                        <p className="col-span-2 text-center text-gray-400 py-4">
                           No better trade options found. You have one of the highest value fruits!
                         </p>
                       )}
                     </div>
                   </div>
                 ) : (
-                  <div className="py-10 text-center text-gray-500">
+                  <div className="py-10 text-center text-gray-400">
                     <p>Select a fruit to see trade suggestions.</p>
                   </div>
                 )}

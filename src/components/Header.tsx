@@ -34,6 +34,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
   };
 
   const mainTabs = [
+    { id: 'home', label: 'Home', icon: null },
     { id: 'calculator', label: 'Calculator', icon: <Calculator size={18} /> },
     { id: 'comparison', label: 'Comparison', icon: <GitCompare size={18} /> },
     {
@@ -60,8 +61,11 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
       )}
     >
       <div className="flex items-center">
-        <h1 className="text-xl font-semibold text-white mr-2">BloxValue</h1>
-        <span className="text-xs text-gray-400 px-2 py-1 bg-gray-800 rounded-full">v1.0</span>
+        <div className="flex items-center mr-4">
+          <img src="/logo.png" alt="BloxValue Logo" className="h-8 mr-2" />
+          <h1 className="text-xl font-semibold text-white">BloxValue</h1>
+          <span className="text-xs text-gray-400 px-2 py-1 bg-gray-800 rounded-full ml-2">v1.0</span>
+        </div>
       </div>
 
       {/* Desktop Navigation */}

@@ -4,11 +4,12 @@ import Header from '@/components/Header';
 import Calculator from '@/components/Calculator';
 import ComparisonView from '@/components/ComparisonView';
 import FruitCard from '@/components/FruitCard';
+import HomePage from '@/components/HomePage';
 import { getAllFruitsSortedByValue, getFruitsByType, FruitData } from '@/utils/fruitData';
 import { useToast } from '@/components/ui/use-toast';
 
 const Index = () => {
-  const [activeTab, setActiveTab] = useState('calculator');
+  const [activeTab, setActiveTab] = useState('home');
   const [fruitFilter, setFruitFilter] = useState('all');
   const { toast } = useToast();
   const allFruits = getAllFruitsSortedByValue();
@@ -47,6 +48,7 @@ const Index = () => {
       <Header onTabChange={handleTabChange} activeTab={activeTab} onFilterChange={handleFilterChange} />
       
       <main className="pt-16">
+        {activeTab === 'home' && <HomePage onNavigate={handleTabChange} />}
         {activeTab === 'calculator' && <Calculator />}
         {activeTab === 'comparison' && <ComparisonView />}
         {activeTab === 'fruits' && (
@@ -117,6 +119,7 @@ const Index = () => {
           {/* Logo and Copyright */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center mb-4">
+              <img src="/logo.png" alt="BloxValue Logo" className="h-8 mr-2" />
               <h2 className="text-xl font-semibold text-white">BloxValue</h2>
               <span className="text-xs text-gray-400 ml-2 px-2 py-1 bg-gray-800 rounded-full">v1.0</span>
             </div>

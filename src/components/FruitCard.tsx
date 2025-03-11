@@ -30,10 +30,10 @@ const FruitCard: React.FC<FruitCardProps> = ({
   return (
     <div 
       className={cn(
-        "bg-gray-900 rounded-2xl overflow-hidden shadow-md",
+        "bg-gray-900 rounded-2xl overflow-hidden shadow-md border",
         selected 
-          ? "ring-2 ring-blue-500 transform scale-105 z-10 shadow-xl" 
-          : "ring-1 ring-white/10",
+          ? "ring-2 ring-blue-500 transform scale-105 z-10 shadow-xl border-blue-600" 
+          : "ring-1 ring-white/10 border-gray-800",
         onClick ? "cursor-pointer" : "",
         animate ? "transition-all duration-300" : "",
         "hover:shadow-blue-900/30 hover:-translate-y-1"
@@ -41,7 +41,7 @@ const FruitCard: React.FC<FruitCardProps> = ({
       onClick={onClick}
     >
       <div className="relative">
-        <div className="aspect-square overflow-hidden bg-gray-800">
+        <div className="aspect-square overflow-hidden bg-black">
           {hasImage && (
             <img 
               src={imageUrl} 
@@ -66,20 +66,20 @@ const FruitCard: React.FC<FruitCardProps> = ({
         </div>
         
         <div className={cn(
-          "absolute top-3 right-3 rounded-full px-2 py-1 text-xs font-semibold",
+          "absolute top-3 right-3 rounded-full px-2 py-1 text-xs font-semibold shadow-md",
           fruitRarityColors[fruit.type]
         )}>
           {fruit.type.charAt(0).toUpperCase() + fruit.type.slice(1)}
         </div>
         
         {fruit.awakened && (
-          <div className="absolute top-3 left-3 bg-yellow-900 text-yellow-300 rounded-full px-2 py-1 text-xs font-semibold">
+          <div className="absolute top-3 left-3 bg-yellow-900/80 text-yellow-300 rounded-full px-2 py-1 text-xs font-semibold shadow-md border border-yellow-700">
             Awakened
           </div>
         )}
         
         {count !== undefined && count > 1 && (
-          <div className="absolute bottom-3 right-3 bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-md">
+          <div className="absolute bottom-3 right-3 bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shadow-md border border-blue-500">
             x{count}
           </div>
         )}

@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://rsms.me/inter/inter.css');
 
@@ -7,39 +8,39 @@
 
 @layer base {
   :root {
-    --background: 220 20% 10%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 95%;
 
-    --card: 222 20% 12%;
+    --card: 220 13% 10%;
     --card-foreground: 0 0% 95%;
 
-    --popover: 222 20% 12%;
+    --popover: 220 13% 10%;
     --popover-foreground: 0 0% 95%;
 
     --primary: 210 100% 50%;
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 217 20% 20%;
+    --secondary: 220 13% 13%;
     --secondary-foreground: 0 0% 95%;
 
-    --muted: 217 20% 20%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 220 13% 13%;
+    --muted-foreground: 220 10% 65%;
 
-    --accent: 217 20% 20%;
+    --accent: 220 13% 13%;
     --accent-foreground: 0 0% 95%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 20% 20%;
-    --input: 220 20% 20%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 220 13% 15%;
+    --input: 220 13% 15%;
+    --ring: 224 76% 48%;
 
     --radius: 0.75rem;
   }
 
   .light {
-    --background: 210 40% 98%;
+    --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
     
     --card: 0 0% 100%;
@@ -86,7 +87,7 @@
 
 @layer components {
   .glass-card {
-    @apply bg-gray-900/90 backdrop-blur-md border border-white/10 shadow-md;
+    @apply bg-gray-900/90 backdrop-blur-md border border-gray-800 shadow-md;
   }
   
   .card-hover {

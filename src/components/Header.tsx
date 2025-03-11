@@ -31,12 +31,12 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab }) => {
     <header 
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 flex items-center justify-between",
-        scrolled ? "bg-white/80 backdrop-blur-lg shadow-sm" : "bg-transparent"
+        scrolled ? "bg-gray-900/80 backdrop-blur-lg shadow-md border-b border-gray-800" : "bg-transparent"
       )}
     >
       <div className="flex items-center">
-        <h1 className="text-xl font-semibold mr-2">BloxValue</h1>
-        <span className="text-xs text-gray-500 px-2 py-1 bg-gray-100 rounded-full">v1.0</span>
+        <h1 className="text-xl font-semibold text-white mr-2">BloxValue</h1>
+        <span className="text-xs text-gray-400 px-2 py-1 bg-gray-800 rounded-full">v1.0</span>
       </div>
 
       {/* Desktop Navigation */}
@@ -48,8 +48,8 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab }) => {
             className={cn(
               "px-4 py-2 rounded-full transition-all duration-200 flex items-center space-x-2",
               activeTab === tab.id 
-                ? "bg-blue-50 text-blue-600" 
-                : "text-gray-600 hover:bg-gray-100"
+                ? "bg-blue-900/50 text-blue-400 border border-blue-700" 
+                : "text-gray-300 hover:bg-gray-800 border border-transparent"
             )}
           >
             {tab.icon && tab.icon}
@@ -62,7 +62,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab }) => {
       <div className="md:hidden relative">
         <button 
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex items-center space-x-2 px-3 py-2 rounded-full bg-gray-100"
+          className="flex items-center space-x-2 px-3 py-2 rounded-full bg-gray-800 text-white"
         >
           <span>Menu</span>
           <ChevronDown size={16} className={cn(
@@ -72,7 +72,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab }) => {
         </button>
 
         {isMenuOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 animate-fade-in">
+          <div className="absolute right-0 mt-2 w-48 bg-gray-900 rounded-lg shadow-lg py-2 animate-fade-in border border-gray-800">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
@@ -83,8 +83,8 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab }) => {
                 className={cn(
                   "w-full text-left px-4 py-2 flex items-center space-x-2",
                   activeTab === tab.id 
-                    ? "bg-blue-50 text-blue-600" 
-                    : "text-gray-600 hover:bg-gray-100"
+                    ? "bg-blue-900/30 text-blue-400" 
+                    : "text-gray-300 hover:bg-gray-800"
                 )}
               >
                 {tab.icon && tab.icon}

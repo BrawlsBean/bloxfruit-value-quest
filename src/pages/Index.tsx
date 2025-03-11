@@ -22,7 +22,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-black text-white">
       <Header onTabChange={handleTabChange} activeTab={activeTab} />
       
       <main className="pt-16">
@@ -32,7 +32,7 @@ const Index = () => {
           <div className="container mx-auto px-4 py-8 mt-16 max-w-7xl animate-fade-in">
             <div className="mb-8">
               <h1 className="text-3xl font-bold mb-2">Blox Fruits List</h1>
-              <p className="text-gray-600">Complete list of all fruits and their values.</p>
+              <p className="text-gray-400">Complete list of all fruits and their values.</p>
             </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
@@ -44,9 +44,9 @@ const Index = () => {
         )}
       </main>
       
-      <footer className="mt-20 bg-white border-t border-gray-200 py-8">
+      <footer className="mt-20 bg-gray-900 border-t border-gray-800 py-8">
         <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-center text-gray-500 text-sm">
+          <div className="text-center text-gray-400 text-sm">
             <p className="mb-2">BloxValue Calculator — A fan-made tool for Blox Fruits</p>
             <p>Not affiliated with Roblox or Blox Fruits. All fruit values are estimates.</p>
           </div>

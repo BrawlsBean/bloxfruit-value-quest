@@ -41,6 +41,15 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
     onTabChange('home');
   };
 
+  const handleNavClick = (tab: string, isLink: boolean, path?: string) => {
+    if (isLink && path) {
+      navigate(path);
+    }
+    
+    onTabChange(tab);
+    setIsMenuOpen(false);
+  };
+
   const mainTabs = [
     { id: 'home', label: 'Home', icon: <Home size={18} />, isLink: true, path: '/' },
     { id: 'calculator', label: 'Calculator', icon: <Calculator size={18} />, isLink: false },
@@ -111,8 +120,8 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                 )}
               </>
             ) : tab.isLink ? (
-              <Link
-                to={tab.path || '/'}
+              <button
+                onClick={() => handleNavClick(tab.id, tab.isLink, tab.path)}
                 className={cn(
                   "px-4 py-2 rounded-full transition-all duration-200 flex items-center space-x-2",
                   activeTab === tab.id 
@@ -122,10 +131,10 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
               >
                 {tab.icon && tab.icon}
                 <span className="ml-2">{tab.label}</span>
-              </Link>
+              </button>
             ) : (
               <button
-                onClick={() => onTabChange(tab.id)}
+                onClick={() => handleNavClick(tab.id, false)}
                 className={cn(
                   "px-4 py-2 rounded-full transition-all duration-200 flex items-center space-x-2",
                   activeTab === tab.id 
@@ -181,21 +190,19 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                   ))}
                 </div>
               ) : tab.isLink ? (
-                <Link
+                <button
                   key={tab.id}
-                  to={tab.path || '/'}
+                  onClick={() => handleNavClick(tab.id, tab.isLink, tab.path)}
                   className="w-full text-left px-4 py-2 flex items-center text-gray-200 hover:bg-gray-700"
-                  onClick={() => setIsMenuOpen(false)}
                 >
                   {tab.icon && tab.icon}
                   <span className="ml-2">{tab.label}</span>
-                </Link>
+                </button>
               ) : (
                 <button
                   key={tab.id}
                   onClick={() => {
-                    onTabChange(tab.id);
-                    setIsMenuOpen(false);
+                    handleNavClick(tab.id, false);
                   }}
                   className="w-full text-left px-4 py-2 flex items-center text-gray-200 hover:bg-gray-700"
                 >

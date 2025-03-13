@@ -23,6 +23,7 @@ const ComparisonView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isComparisonVisible, setIsComparisonVisible] = useState(true);
   const [isTradeVisible, setIsTradeVisible] = useState(true);
+  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
   
   const allFruits = useMemo(() => getAllFruitsSortedByValue(), []);
   
@@ -55,6 +56,11 @@ const ComparisonView: React.FC = () => {
       setSelectedFruit2(null);
     }
   };
+
+  const handleFilterTypeChange = (type: FruitData['type'] | 'all') => {
+    setFilterType(type);
+    setIsFilterDropdownOpen(false);
+  };
   
   return (
     <div className="container mx-auto px-4 py-8 mt-16 max-w-7xl animate-fade-in">
@@ -81,6 +87,7 @@ const ComparisonView: React.FC = () => {
               
               <div className="relative">
                 <button
+                  onClick={() => setIsFilterDropdownOpen(!isFilterDropdownOpen)}
                   className="w-full sm:w-auto flex items-center justify-between space-x-2 px-4 py-2 rounded-full border border-gray-700 bg-gray-800 text-white hover:bg-gray-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
                 >
                   <Filter size={16} />
@@ -88,29 +95,31 @@ const ComparisonView: React.FC = () => {
                   <ChevronDown size={16} />
                 </button>
                 
-                <div className="absolute z-10 mt-2 w-full bg-gray-800 rounded-xl shadow-lg border border-gray-700 py-1 animate-fade-in">
-                  <button 
-                    onClick={() => setFilterType('all')}
-                    className={cn(
-                      "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
-                      filterType === 'all' ? "bg-blue-900 text-blue-100" : ""
-                    )}
-                  >
-                    All Types
-                  </button>
-                  {fruitTypes.map(type => (
-                    <button
-                      key={type}
-                      onClick={() => setFilterType(type)}
+                {isFilterDropdownOpen && (
+                  <div className="absolute z-10 mt-2 w-full bg-gray-800 rounded-xl shadow-lg border border-gray-700 py-1 animate-fade-in">
+                    <button 
+                      onClick={() => handleFilterTypeChange('all')}
                       className={cn(
                         "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
-                        filterType === type ? "bg-blue-900 text-blue-100" : ""
+                        filterType === 'all' ? "bg-blue-900 text-blue-100" : ""
                       )}
                     >
-                      {type.charAt(0).toUpperCase() + type.slice(1)}
+                      All Types
                     </button>
-                  ))}
-                </div>
+                    {fruitTypes.map(type => (
+                      <button
+                        key={type}
+                        onClick={() => handleFilterTypeChange(type)}
+                        className={cn(
+                          "w-full text-left px-4 py-2 hover:bg-gray-700 text-white",
+                          filterType === type ? "bg-blue-900 text-blue-100" : ""
+                        )}
+                      >
+                        {type.charAt(0).toUpperCase() + type.slice(1)}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             

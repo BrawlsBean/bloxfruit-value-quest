@@ -1,12 +1,10 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '@/components/Header';
-import { MessageCircleQuestion, ChevronDown, ChevronUp } from 'lucide-react';
-import { useState } from 'react';
+import { MessageCircleQuestion, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Link } from 'react-router-dom';
 
 const FAQ = () => {
-  // Store FAQ items with their open/closed state
   const [faqs, setFaqs] = useState([
     {
       id: 1,
@@ -64,28 +62,30 @@ const FAQ = () => {
     ));
   };
 
-  // Sample articles for Latest FAQ Articles section
   const faqArticles = [
     {
       id: 1,
       title: "Understanding Value Changes in the Latest Update",
       date: "June 15, 2023",
       excerpt: "Learn how the recent game update has impacted fruit values across all rarities.",
-      image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+      image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80",
+      slug: "value-changes-latest-update"
     },
     {
       id: 2,
       title: "Top 10 Most Valuable Fruits This Season",
       date: "May 28, 2023",
       excerpt: "Discover which fruits are currently worth the most and why traders are seeking them.",
-      image: "https://images.unsplash.com/photo-1523540939399-141cbff6a8d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+      image: "https://images.unsplash.com/photo-1523540939399-141cbff6a8d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80",
+      slug: "top-10-valuable-fruits"
     },
     {
       id: 3,
       title: "Common Trading Mistakes to Avoid",
       date: "May 10, 2023",
       excerpt: "Learn about the most common pitfalls new traders encounter and how to avoid them.",
-      image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80"
+      image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80",
+      slug: "common-trading-mistakes"
     }
   ];
 
@@ -94,7 +94,6 @@ const FAQ = () => {
       <Header onTabChange={() => {}} activeTab="faq" />
       
       <main className="pt-24 animate-fade-in">
-        {/* Hero Section */}
         <section className="relative">
           <div className="absolute inset-0 bg-gradient-to-br from-purple-900/30 to-blue-900/30 z-0"></div>
           <div className="container mx-auto px-4 py-12 md:py-16 relative z-10">
@@ -110,7 +109,6 @@ const FAQ = () => {
           </div>
         </section>
 
-        {/* Main FAQ Section */}
         <section className="bg-gray-900 py-12">
           <div className="container mx-auto px-4 max-w-3xl">
             <div className="space-y-4">
@@ -137,13 +135,16 @@ const FAQ = () => {
           </div>
         </section>
 
-        {/* Latest FAQ Articles */}
         <section className="bg-gray-800 py-16">
           <div className="container mx-auto px-4">
             <h2 className="text-3xl font-bold mb-10 text-center text-white">Latest FAQ Articles</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
               {faqArticles.map(article => (
-                <div key={article.id} className="glass-card overflow-hidden rounded-lg card-hover">
+                <Link 
+                  key={article.id} 
+                  to={`/articles/${article.slug}`} 
+                  className="glass-card overflow-hidden rounded-lg card-hover block"
+                >
                   <img 
                     src={article.image} 
                     alt={article.title}
@@ -153,18 +154,17 @@ const FAQ = () => {
                     <p className="text-blue-400 text-sm mb-2">{article.date}</p>
                     <h3 className="text-xl font-bold text-white mb-2">{article.title}</h3>
                     <p className="text-gray-400 mb-4">{article.excerpt}</p>
-                    <button className="text-blue-400 hover:text-blue-300 flex items-center text-sm">
+                    <div className="text-blue-400 hover:text-blue-300 flex items-center text-sm">
                       Read More
-                      <ChevronDown size={16} className="ml-1 transform rotate-270" />
-                    </button>
+                      <ChevronRight size={16} className="ml-1" />
+                    </div>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Contact Section */}
         <section className="bg-gray-900 py-12">
           <div className="container mx-auto px-4 max-w-2xl text-center">
             <h2 className="text-2xl font-bold mb-6 text-white">Still have questions?</h2>
@@ -180,7 +180,6 @@ const FAQ = () => {
       
       <footer className="mt-20 bg-gray-900 border-t border-gray-800 py-8">
         <div className="container mx-auto px-4 max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Logo and Copyright */}
           <div className="flex flex-col items-center md:items-start">
             <div className="flex items-center mb-4">
               <img src="/logo.png" alt="BloxValue Logo" className="h-8 mr-2" />
@@ -190,7 +189,6 @@ const FAQ = () => {
             <p className="text-sm text-gray-400">© 2023 BloxValue. All rights reserved.</p>
           </div>
           
-          {/* Disclaimer */}
           <div className="text-center">
             <h3 className="text-lg font-medium text-white mb-3">Disclaimer</h3>
             <p className="text-sm text-gray-400">
@@ -199,7 +197,6 @@ const FAQ = () => {
             </p>
           </div>
           
-          {/* Important Links */}
           <div className="flex flex-col items-center md:items-end">
             <h3 className="text-lg font-medium text-white mb-3">Important Links</h3>
             <ul className="text-sm text-gray-400 space-y-2">

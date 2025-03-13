@@ -1,8 +1,8 @@
-
 import React from 'react';
 import { Calculator, GitCompare, ChevronRight, FileText, Apple } from 'lucide-react';
 import { FruitData, getAllFruitsSortedByValue } from '@/utils/fruitData';
 import FruitCard from './FruitCard';
+import { Link } from 'react-router-dom';
 
 interface HomePageProps {
   onNavigate: (tab: string) => void;
@@ -18,21 +18,24 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       title: "Best Fruits for PvP in 2023",
       excerpt: "Discover which fruits dominate the PvP scene this season.",
       date: "Oct 15, 2023",
-      image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+      image: "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80",
+      slug: "best-fruits-pvp-2023"
     },
     {
       id: 2,
       title: "Trading Guide for Beginners",
       excerpt: "Everything you need to know about fruit trading in Blox Fruits.",
       date: "May 28, 2023",
-      image: "https://images.unsplash.com/photo-1523540939399-141cbff6a8d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
+      image: "https://images.unsplash.com/photo-1523540939399-141cbff6a8d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80",
+      slug: "trading-guide-beginners"
     },
     {
       id: 3,
       title: "New Fruit: Stats and Value Analysis",
       excerpt: "An in-depth look at the latest fruit addition to the game.",
       date: "May 10, 2023",
-      image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80"
+      image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80",
+      slug: "new-fruit-stats-analysis"
     }
   ];
 
@@ -122,14 +125,18 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl font-bold text-white">Latest Articles</h2>
-            <button className="text-blue-400 hover:text-blue-300 flex items-center">
+            <Link to="/articles" className="text-blue-400 hover:text-blue-300 flex items-center">
               <FileText size={16} className="mr-1" />
               All Articles
-            </button>
+            </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {articles.map((article) => (
-              <div key={article.id} className="glass-card overflow-hidden rounded-lg card-hover">
+              <Link 
+                key={article.id} 
+                to={`/articles/${article.slug}`} 
+                className="glass-card overflow-hidden rounded-lg card-hover block"
+              >
                 <img 
                   src={article.image} 
                   alt={article.title}
@@ -139,18 +146,18 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <p className="text-blue-400 text-sm mb-2">{article.date}</p>
                   <h3 className="text-xl font-bold text-white mb-2">{article.title}</h3>
                   <p className="text-gray-400 mb-4">{article.excerpt}</p>
-                  <button className="text-blue-400 hover:text-blue-300 flex items-center text-sm">
+                  <div className="text-blue-400 hover:text-blue-300 flex items-center text-sm">
                     Read More
                     <ChevronRight size={16} className="ml-1" />
-                  </button>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           <div className="text-center mt-10">
-            <button className="interactive-button">
+            <Link to="/articles" className="interactive-button">
               Show More Articles
-            </button>
+            </Link>
           </div>
         </div>
       </section>

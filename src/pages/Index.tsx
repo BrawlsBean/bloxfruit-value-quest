@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '@/components/Header';
 import Calculator from '@/components/Calculator';
 import ComparisonView from '@/components/ComparisonView';
@@ -12,15 +13,20 @@ const Index = () => {
   const [activeTab, setActiveTab] = useState('home');
   const [fruitFilter, setFruitFilter] = useState('all');
   const { toast } = useToast();
+  const navigate = useNavigate();
   const allFruits = getAllFruitsSortedByValue();
 
   const handleTabChange = (tab: string) => {
-    setActiveTab(tab);
-    toast({
-      title: "Tab Changed",
-      description: `You are now viewing the ${tab} tab`,
-      duration: 2000,
-    });
+    if (tab === 'faq') {
+      navigate('/faq');
+    } else {
+      setActiveTab(tab);
+      toast({
+        title: "Tab Changed",
+        description: `You are now viewing the ${tab} tab`,
+        duration: 2000,
+      });
+    }
   };
 
   const handleFilterChange = (filter: string) => {

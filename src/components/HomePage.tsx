@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Calculator, GitCompare, ChevronRight, FileText, Fruit } from 'lucide-react';
+import { Calculator, GitCompare, ChevronRight, FileText, Apple } from 'lucide-react';
 import { FruitData, getAllFruitsSortedByValue } from '@/utils/fruitData';
 import FruitCard from './FruitCard';
 
@@ -24,14 +24,14 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       id: 2,
       title: "Trading Guide for Beginners",
       excerpt: "Everything you need to know about fruit trading in Blox Fruits.",
-      date: "Sep 28, 2023",
+      date: "May 28, 2023",
       image: "https://images.unsplash.com/photo-1523540939399-141cbff6a8d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80"
     },
     {
       id: 3,
       title: "New Fruit: Stats and Value Analysis",
       excerpt: "An in-depth look at the latest fruit addition to the game.",
-      date: "Sep 10, 2023",
+      date: "May 10, 2023",
       image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80"
     }
   ];
@@ -86,7 +86,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 className="glass-card p-6 rounded-lg card-hover cursor-pointer text-center"
               >
                 <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 rounded-full ${category.color}`}>
-                  <Fruit size={24} />
+                  <Apple size={24} />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-1">{category.name}</h3>
                 <p className="text-gray-400 text-sm">Browse {category.name.toLowerCase()} fruits</p>

@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calculator, ChevronDown, List, GitCompare, BookOpen } from 'lucide-react';
+import { Calculator, ChevronDown, List, GitCompare, BookOpen, MessageCircleQuestion, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fruitTypes } from '@/utils/fruitData';
+import { Link } from 'react-router-dom';
 
 interface HeaderProps {
   onTabChange: (tab: string) => void;
@@ -34,16 +35,18 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
   };
 
   const mainTabs = [
-    { id: 'home', label: 'Home', icon: null },
-    { id: 'calculator', label: 'Calculator', icon: <Calculator size={18} /> },
-    { id: 'comparison', label: 'Comparison', icon: <GitCompare size={18} /> },
+    { id: 'home', label: 'Home', icon: <Home size={18} />, isLink: true, path: '/' },
+    { id: 'calculator', label: 'Calculator', icon: <Calculator size={18} />, isLink: false },
+    { id: 'comparison', label: 'Comparison', icon: <GitCompare size={18} />, isLink: false },
     {
       id: 'fruits',
       label: 'Fruits List',
       icon: <List size={18} />,
       dropdown: true,
+      isLink: false,
     },
-    { id: 'guide', label: 'Usage Guide', icon: <BookOpen size={18} /> },
+    { id: 'guide', label: 'Usage Guide', icon: <BookOpen size={18} />, isLink: false },
+    { id: 'faq', label: 'FAQ', icon: <MessageCircleQuestion size={18} />, isLink: true, path: '/faq' },
   ];
 
   const fruitOptions = [
@@ -61,11 +64,11 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
       )}
     >
       <div className="flex items-center">
-        <div className="flex items-center mr-4">
+        <Link to="/" className="flex items-center mr-4">
           <img src="/logo.png" alt="BloxValue Logo" className="h-8 mr-2" />
           <h1 className="text-xl font-semibold text-white">BloxValue</h1>
           <span className="text-xs text-gray-400 px-2 py-1 bg-gray-800 rounded-full ml-2">v1.0</span>
-        </div>
+        </Link>
       </div>
 
       {/* Desktop Navigation */}
@@ -89,12 +92,12 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                 </button>
                 
                 {isFruitsDropdownOpen && (
-                  <div className="absolute mt-2 py-2 w-48 bg-white rounded-lg shadow-lg z-50 border border-gray-200">
+                  <div className="absolute mt-2 py-2 w-48 bg-gray-800 rounded-lg shadow-lg z-50 border border-gray-700">
                     {fruitOptions.map((type) => (
                       <button
                         key={type}
                         onClick={() => handleFruitTypeClick(type)}
-                        className="w-full text-left px-4 py-2 hover:bg-gray-100 text-gray-800"
+                        className="w-full text-left px-4 py-2 hover:bg-gray-700 text-gray-200"
                       >
                         {type.charAt(0).toUpperCase() + type.slice(1)}
                       </button>
@@ -102,6 +105,19 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                   </div>
                 )}
               </>
+            ) : tab.isLink ? (
+              <Link
+                to={tab.path || '/'}
+                className={cn(
+                  "px-4 py-2 rounded-full transition-all duration-200 flex items-center space-x-2",
+                  activeTab === tab.id 
+                    ? "bg-blue-900/50 text-blue-400 border border-blue-700" 
+                    : "text-gray-300 hover:bg-gray-800 border border-transparent"
+                )}
+              >
+                {tab.icon && tab.icon}
+                <span className="ml-2">{tab.label}</span>
+              </Link>
             ) : (
               <button
                 onClick={() => onTabChange(tab.id)}
@@ -113,7 +129,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                 )}
               >
                 {tab.icon && tab.icon}
-                <span>{tab.label}</span>
+                <span className="ml-2">{tab.label}</span>
               </button>
             )}
           </div>
@@ -134,13 +150,13 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
         </button>
 
         {isMenuOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 animate-fade-in z-50 border border-gray-200">
+          <div className="absolute right-0 mt-2 w-48 bg-gray-800 rounded-lg shadow-lg py-2 animate-fade-in z-50 border border-gray-700">
             {mainTabs.map((tab) => (
               tab.dropdown ? (
                 <div key={tab.id}>
                   <button
                     onClick={() => onTabChange(tab.id)}
-                    className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-800 hover:bg-gray-100"
+                    className="w-full text-left px-4 py-2 flex items-center justify-between text-gray-200 hover:bg-gray-700"
                   >
                     <div className="flex items-center">
                       {tab.icon && tab.icon}
@@ -153,12 +169,22 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                     <button
                       key={type}
                       onClick={() => handleFruitTypeClick(type)}
-                      className="w-full text-left pl-8 py-2 hover:bg-gray-100 text-gray-800"
+                      className="w-full text-left pl-8 py-2 hover:bg-gray-700 text-gray-200"
                     >
                       {type.charAt(0).toUpperCase() + type.slice(1)}
                     </button>
                   ))}
                 </div>
+              ) : tab.isLink ? (
+                <Link
+                  key={tab.id}
+                  to={tab.path || '/'}
+                  className="w-full text-left px-4 py-2 flex items-center text-gray-200 hover:bg-gray-700"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {tab.icon && tab.icon}
+                  <span className="ml-2">{tab.label}</span>
+                </Link>
               ) : (
                 <button
                   key={tab.id}
@@ -166,7 +192,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
                     onTabChange(tab.id);
                     setIsMenuOpen(false);
                   }}
-                  className="w-full text-left px-4 py-2 flex items-center text-gray-800 hover:bg-gray-100"
+                  className="w-full text-left px-4 py-2 flex items-center text-gray-200 hover:bg-gray-700"
                 >
                   {tab.icon && tab.icon}
                   <span className="ml-2">{tab.label}</span>

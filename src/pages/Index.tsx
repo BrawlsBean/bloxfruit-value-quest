@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '@/components/Header';
 import Calculator from '@/components/Calculator';
 import ComparisonView from '@/components/ComparisonView';
@@ -14,7 +14,15 @@ const Index = () => {
   const [fruitFilter, setFruitFilter] = useState('all');
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const allFruits = getAllFruitsSortedByValue();
+
+  // Reset to home tab when directly accessing the root path
+  React.useEffect(() => {
+    if (location.pathname === '/') {
+      setActiveTab('home');
+    }
+  }, [location.pathname]);
 
   const handleTabChange = (tab: string) => {
     if (tab === 'faq') {

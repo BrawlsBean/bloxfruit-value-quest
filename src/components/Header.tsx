@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Calculator, ChevronDown, List, GitCompare, BookOpen, MessageCircleQuestion, Home } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fruitTypes } from '@/utils/fruitData';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
   onTabChange: (tab: string) => void;
@@ -15,6 +15,7 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isFruitsDropdownOpen, setIsFruitsDropdownOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,6 +33,12 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
     }
     setIsFruitsDropdownOpen(false);
     setIsMenuOpen(false);
+  };
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    navigate('/');
+    onTabChange('home');
   };
 
   const mainTabs = [
@@ -64,10 +71,8 @@ const Header: React.FC<HeaderProps> = ({ onTabChange, activeTab, onFilterChange 
       )}
     >
       <div className="flex items-center">
-        <Link to="/" className="flex items-center mr-4">
+        <Link to="/" className="flex items-center mr-4" onClick={handleLogoClick}>
           <img src="/logo.png" alt="BloxValue Logo" className="h-8 mr-2" />
-          <h1 className="text-xl font-semibold text-white">BloxValue</h1>
-          <span className="text-xs text-gray-400 px-2 py-1 bg-gray-800 rounded-full ml-2">v1.0</span>
         </Link>
       </div>
 

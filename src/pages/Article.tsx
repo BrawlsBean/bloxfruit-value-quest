@@ -1,10 +1,16 @@
-import React from 'react';
+
+import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '@/components/Header';
-import { ArrowLeft, Calendar, Share2, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Calendar, Share2, ChevronRight, User, Clock, Bookmark, ThumbsUp, MessageSquare } from 'lucide-react';
 
 const Article = () => {
   const { slug } = useParams();
+  
+  useEffect(() => {
+    // Scroll to top when article loads
+    window.scrollTo(0, 0);
+  }, [slug]);
   
   // This would normally come from an API or database
   // For demo purposes, we'll use hardcoded articles matching slugs from HomePage and FAQ
@@ -149,71 +155,164 @@ const Article = () => {
     );
   }
 
+  // Calculate estimated reading time
+  const wordCount = article.content.split(' ').length;
+  const readingTime = Math.max(1, Math.ceil(wordCount / 200)); // Avg reading speed: 200 words per minute
+
   return (
     <div className="min-h-screen bg-black text-white">
       <Header onTabChange={() => {}} activeTab="" />
       
-      <main className="pt-24 pb-16 animate-fade-in">
-        {/* Hero Image */}
-        <div className="relative w-full h-64 md:h-96">
-          <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent z-10"></div>
+      <main className="pt-20 pb-16 animate-fade-in">
+        {/* Breadcrumb Navigation */}
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center text-sm text-gray-400">
+            <Link to="/" className="hover:text-blue-400 transition-colors">Home</Link>
+            <ChevronRight size={14} className="mx-2" />
+            <Link to="/articles" className="hover:text-blue-400 transition-colors">Articles</Link>
+            <ChevronRight size={14} className="mx-2" />
+            <span className="text-gray-300 truncate max-w-[200px]">{article.title}</span>
+          </div>
+        </div>
+        
+        {/* Hero Image with Gradient Overlay */}
+        <div className="relative w-full h-72 md:h-[450px] mb-8">
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/70 to-transparent z-10"></div>
           <img 
             src={article.image} 
             alt={article.title} 
             className="w-full h-full object-cover"
           />
+          
+          {/* Hero Content Overlay */}
+          <div className="absolute bottom-0 left-0 right-0 z-20 container mx-auto px-4 pb-6 md:pb-10">
+            <div className="max-w-4xl">
+              {/* Article Meta */}
+              <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-gray-300">
+                <div className="flex items-center">
+                  <User size={16} className="mr-2 text-blue-400" />
+                  <span>{article.author}</span>
+                </div>
+                <div className="flex items-center">
+                  <Calendar size={16} className="mr-2 text-blue-400" />
+                  <span>{article.date}</span>
+                </div>
+                <div className="flex items-center">
+                  <Clock size={16} className="mr-2 text-blue-400" />
+                  <span>{readingTime} min read</span>
+                </div>
+              </div>
+              
+              {/* Article Title */}
+              <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white leading-tight">{article.title}</h1>
+            </div>
+          </div>
         </div>
         
-        <div className="container mx-auto px-4 -mt-20 relative z-20">
-          {/* Article Content */}
-          <div className="max-w-4xl mx-auto">
-            <Link to="/" className="inline-flex items-center text-blue-400 hover:text-blue-300 mb-6">
-              <ArrowLeft size={16} className="mr-2" />
-              Back to Home
-            </Link>
-            
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">{article.title}</h1>
-            
-            <div className="flex items-center space-x-4 mb-8">
-              <div className="flex items-center text-gray-400">
-                <Calendar size={16} className="mr-2" />
-                {article.date}
+        <div className="container mx-auto px-4">
+          {/* Article Content with Sidebar Layout */}
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-8">
+            {/* Main Content */}
+            <div className="md:w-2/3">
+              {/* Back to Home Link */}
+              <Link to="/" className="inline-flex items-center text-blue-400 hover:text-blue-300 mb-6">
+                <ArrowLeft size={16} className="mr-2" />
+                Back to Home
+              </Link>
+              
+              {/* Article Body */}
+              <div className="prose prose-invert prose-lg max-w-none">
+                <div dangerouslySetInnerHTML={{ __html: article.content }}></div>
               </div>
-              <div className="text-gray-400">By {article.author}</div>
-              <button className="ml-auto text-gray-400 hover:text-white">
-                <Share2 size={20} />
-              </button>
+              
+              {/* Article Actions */}
+              <div className="flex items-center justify-between mt-12 pt-6 border-t border-gray-800">
+                <div className="flex space-x-4">
+                  <button className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                    <ThumbsUp size={20} className="mr-2" />
+                    <span>Like</span>
+                  </button>
+                  <button className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                    <MessageSquare size={20} className="mr-2" />
+                    <span>Comment</span>
+                  </button>
+                </div>
+                <div className="flex space-x-4">
+                  <button className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                    <Bookmark size={20} className="mr-2" />
+                    <span>Save</span>
+                  </button>
+                  <button className="flex items-center text-gray-400 hover:text-blue-400 transition-colors">
+                    <Share2 size={20} className="mr-2" />
+                    <span>Share</span>
+                  </button>
+                </div>
+              </div>
             </div>
             
-            <div className="prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: article.content }}></div>
-            
-            <div className="mt-12 pt-8 border-t border-gray-800">
-              <h3 className="text-xl font-bold mb-6">Related Articles</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {allArticles
-                  .filter(a => a.slug !== article.slug)
-                  .slice(0, 3)
-                  .map(relatedArticle => (
-                    <Link 
-                      key={relatedArticle.id} 
-                      to={`/articles/${relatedArticle.slug}`} 
-                      className="glass-card overflow-hidden rounded-lg card-hover block"
-                    >
+            {/* Sidebar */}
+            <div className="md:w-1/3">
+              <div className="glass-card p-6 rounded-lg sticky top-24">
+                <h3 className="text-xl font-bold mb-4 border-b border-gray-800 pb-3">Popular Articles</h3>
+                <div className="space-y-4">
+                  {allArticles
+                    .filter(a => a.slug !== article.slug)
+                    .slice(0, 3)
+                    .map(relatedArticle => (
+                      <Link 
+                        key={relatedArticle.id} 
+                        to={`/articles/${relatedArticle.slug}`} 
+                        className="flex gap-3 group"
+                      >
+                        <img 
+                          src={relatedArticle.image} 
+                          alt={relatedArticle.title}
+                          className="w-20 h-20 object-cover rounded-lg flex-shrink-0" 
+                        />
+                        <div>
+                          <h4 className="font-medium text-white mb-1 group-hover:text-blue-400 transition-colors">{relatedArticle.title}</h4>
+                          <p className="text-xs text-gray-400">{relatedArticle.date}</p>
+                        </div>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          {/* Related Articles Section */}
+          <div className="max-w-7xl mx-auto mt-16 pt-8 border-t border-gray-800">
+            <h3 className="text-2xl font-bold mb-6">You Might Also Like</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {allArticles
+                .filter(a => a.slug !== article.slug)
+                .slice(0, 3)
+                .map(relatedArticle => (
+                  <Link 
+                    key={relatedArticle.id} 
+                    to={`/articles/${relatedArticle.slug}`} 
+                    className="glass-card overflow-hidden rounded-lg card-hover block"
+                  >
+                    <div className="relative">
                       <img 
                         src={relatedArticle.image} 
                         alt={relatedArticle.title}
-                        className="w-full h-36 object-cover" 
+                        className="w-full h-48 object-cover" 
                       />
-                      <div className="p-4">
-                        <h4 className="font-bold text-white mb-2">{relatedArticle.title}</h4>
-                        <div className="text-blue-400 text-sm flex items-center">
-                          Read More
-                          <ChevronRight size={14} className="ml-1" />
-                        </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                        <p className="text-sm text-gray-300">{relatedArticle.date}</p>
                       </div>
-                    </Link>
-                  ))}
-              </div>
+                    </div>
+                    <div className="p-5">
+                      <h4 className="font-bold text-xl text-white mb-2 line-clamp-2">{relatedArticle.title}</h4>
+                      <p className="text-gray-400 mb-4 line-clamp-2">{relatedArticle.excerpt}</p>
+                      <div className="text-blue-400 text-sm flex items-center">
+                        Read More
+                        <ChevronRight size={14} className="ml-1" />
+                      </div>
+                    </div>
+                  </Link>
+                ))}
             </div>
           </div>
         </div>

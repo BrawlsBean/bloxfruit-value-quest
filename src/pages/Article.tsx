@@ -3,6 +3,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import { ArrowLeft, Calendar, Share2, ChevronRight, User, Clock, Bookmark, ThumbsUp, MessageSquare } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 const Article = () => {
   const { slug } = useParams();
@@ -141,6 +142,11 @@ const Article = () => {
   if (!article) {
     return (
       <div className="min-h-screen bg-black text-white">
+        <Helmet>
+          <title>Article Not Found | BloxValue</title>
+          <meta name="description" content="The article you're looking for doesn't exist or has been moved." />
+          <meta name="robots" content="noindex, nofollow" />
+        </Helmet>
         <Header onTabChange={() => {}} activeTab="" />
         <div className="container mx-auto px-4 pt-32 pb-16">
           <div className="text-center">
@@ -158,9 +164,44 @@ const Article = () => {
   // Calculate estimated reading time
   const wordCount = article.content.split(' ').length;
   const readingTime = Math.max(1, Math.ceil(wordCount / 200)); // Avg reading speed: 200 words per minute
+  
+  // Extract a clean description from the excerpt or first paragraph
+  const cleanDescription = article.excerpt || article.content.replace(/<[^>]*>/g, '').substring(0, 160);
+
+  // Create keywords from the title and content
+  const keywords = `${article.title}, Blox Fruits, value calculator, ${article.slug.replace(/-/g, ', ')}`;
 
   return (
     <div className="min-h-screen bg-black text-white">
+      <Helmet>
+        <title>{article.title} | BloxValue - Blox Fruits Value Calculator</title>
+        <meta name="description" content={cleanDescription} />
+        <meta name="keywords" content={keywords} />
+        <meta name="author" content={article.author} />
+        
+        {/* Open Graph Tags */}
+        <meta property="og:title" content={article.title} />
+        <meta property="og:description" content={cleanDescription} />
+        <meta property="og:image" content={article.image} />
+        <meta property="og:url" content={`https://bloxvalue.com/articles/${article.slug}`} />
+        <meta property="og:type" content="article" />
+        
+        {/* Twitter Card Tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={article.title} />
+        <meta name="twitter:description" content={cleanDescription} />
+        <meta name="twitter:image" content={article.image} />
+        
+        {/* Article Specific Metadata */}
+        <meta property="article:published_time" content={new Date(article.date).toISOString()} />
+        <meta property="article:author" content={article.author} />
+        <meta property="article:section" content="Blox Fruits" />
+        <meta property="article:tag" content={article.slug.replace(/-/g, ',')} />
+        
+        {/* Canonical URL */}
+        <link rel="canonical" href={`https://bloxvalue.com/articles/${article.slug}`} />
+      </Helmet>
+      
       <Header onTabChange={() => {}} activeTab="" />
       
       <main className="pt-20 pb-16 animate-fade-in">

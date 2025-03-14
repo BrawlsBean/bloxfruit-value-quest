@@ -204,7 +204,7 @@ const Article = () => {
               </div>
               
               {/* Article Title */}
-              <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white leading-tight">{article.title}</h1>
+              <h1 className="text-3xl md:text-5xl font-bold mb-6 text-white leading-tight tracking-tight">{article.title}</h1>
             </div>
           </div>
         </div>
@@ -220,8 +220,47 @@ const Article = () => {
                 Back to Home
               </Link>
               
-              {/* Article Body */}
-              <div className="prose prose-invert prose-lg max-w-none">
+              {/* Article Body with improved typography */}
+              <div className="article-content prose prose-invert prose-lg max-w-none">
+                <style jsx>{`
+                  .article-content h2 {
+                    margin-top: 2rem;
+                    margin-bottom: 1.25rem;
+                    font-size: 1.75rem;
+                    line-height: 1.3;
+                    font-weight: 700;
+                    letter-spacing: -0.01em;
+                    color: white;
+                  }
+                  .article-content h3 {
+                    margin-top: 1.75rem;
+                    margin-bottom: 1rem;
+                    font-size: 1.5rem;
+                    line-height: 1.4;
+                    font-weight: 600;
+                    letter-spacing: -0.01em;
+                    color: #f3f4f6;
+                  }
+                  .article-content p {
+                    margin-bottom: 1.5rem;
+                    line-height: 1.8;
+                    font-size: 1.125rem;
+                    color: #d1d5db;
+                  }
+                  .article-content ul {
+                    margin-top: 1rem;
+                    margin-bottom: 1.5rem;
+                    padding-left: 1.5rem;
+                  }
+                  .article-content li {
+                    margin-bottom: 0.75rem;
+                    line-height: 1.7;
+                  }
+                  .article-content strong {
+                    color: #e5e7eb;
+                    font-weight: 600;
+                  }
+                `}</style>
                 <div dangerouslySetInnerHTML={{ __html: article.content }}></div>
               </div>
               

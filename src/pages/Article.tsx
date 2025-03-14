@@ -222,7 +222,8 @@ const Article = () => {
               
               {/* Article Body with improved typography */}
               <div className="article-content prose prose-invert prose-lg max-w-none">
-                <style jsx>{`
+                <style>
+                  {`
                   .article-content h2 {
                     margin-top: 2rem;
                     margin-bottom: 1.25rem;
@@ -260,7 +261,8 @@ const Article = () => {
                     color: #e5e7eb;
                     font-weight: 600;
                   }
-                `}</style>
+                  `}
+                </style>
                 <div dangerouslySetInnerHTML={{ __html: article.content }}></div>
               </div>
               
